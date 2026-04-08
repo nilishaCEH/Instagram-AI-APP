@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Content AI — Probiotic Fizzy Beverages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="top-title">Instagram Content AI</div>
+        <div class="top-sub">Probiotic Fizzy Beverages — Module 1</div>
+      </div>
+    </header>
+
+    <nav class="tab-row">
+      <button class="tab active" id="tab-lib" onclick="showTab('lib')">
+        Image Library <span id="lib-badge" class="badge-count" style="display:none">0</span>
+      </button>
+      <button class="tab" id="tab-create" onclick="showTab('create')">Create Content</button>
+      <button class="tab" id="tab-setup" onclick="showTab('setup')">API Setup</button>
+    </nav>
+
+    <!-- IMAGE LIBRARY PANEL -->
+    <div id="panel-lib" class="panel active">
+      <div class="stat-row">
+        <div class="stat"><div class="stat-n" id="s-total">0</div><div class="stat-l">Total</div></div>
+        <div class="stat"><div class="stat-n" id="s-sel">0</div><div class="stat-l">Selected</div></div>
+        <div class="stat"><div class="stat-n" id="s-lbl">0</div><div class="stat-l">Labeled</div></div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Add Product Images</label>
+        <div class="upload-zone" id="drop-zone">
+          <input type="file" id="file-in" multiple accept="image/*">
+          <div class="upload-icon">&#8679;</div>
+          <div class="uz-title">Click to upload or drag & drop</div>
+          <div class="uz-sub">JPG · PNG · WEBP — multiple files OK</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="lib-header">
+          <label class="lbl" style="margin:0">Your Library</label>
+          <div id="sel-action-row" style="display:none">
+            <span id="sel-txt" class="sel-count">0 selected</span>
+            <button class="btn-ghost" onclick="clearSel()">Clear</button>
+            <button class="btn-green" onclick="showTab('create')">Create Content ↗</button>
+          </div>
+        </div>
+        <div id="empty-lib" class="empty-lib">Upload your product photos to get started.</div>
+        <div class="img-grid" id="img-grid"></div>
+      </div>
+    </div>
+
+    <!-- CREATE CONTENT PANEL -->
+    <div id="panel-create" class="panel">
+      <div id="img-status"></div>
+
+      <div class="section">
+        <label class="lbl">Content Type</label>
+        <div class="grid3" id="type-grid"></div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Topic / Focus</label>
+        <div class="grid2" id="topic-grid" style="margin-bottom:8px"></div>
+        <input type="text" id="custom-topic" placeholder="Or type a custom topic...">
+      </div>
+
+      <div class="section">
+        <label class="lbl">Tone</label>
+        <div class="chip-row" id="tone-row"></div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Hashtag Strategy</label>
+        <div class="grid2" id="hs-grid"></div>
+      </div>
+
+      <div id="webhook-warning" class="warn-box" style="display:none">
+        ⚠ No backend URL set. Go to <strong>API Setup</strong> tab, enter your Render URL, and click Save.
+      </div>
+
+      <button class="btn-generate" id="gen-btn">Generate Instagram Content</button>
+      <div id="output-area"></div>
+    </div>
+
+    <!-- API SETUP PANEL -->
+    <div id="panel-setup" class="panel">
+      <div class="section">
+        <label class="lbl">Backend URL</label>
+        <div class="webhook-row">
+          <input type="text" id="backend-url" placeholder="https://your-app.onrender.com">
+          <button class="btn-green" onclick="saveBackendUrl()">Save</button>
+        </div>
+        <div id="backend-saved" class="saved-msg" style="display:none">✓ Backend URL saved.</div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Deploy backend to Render (free)</label>
+        <div class="setup-card">
+          <div class="setup-step">
+            <div class="step-num">1</div>
+            <div>Create a new GitHub repo called <strong>instagram-ai-backend</strong> and upload the 3 backend files</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">2</div>
+            <div>Go to <a href="https://render.com" target="_blank" rel="noopener">render.com</a> → Sign up free → New → Web Service</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">3</div>
+            <div>Connect your GitHub → select <strong>instagram-ai-backend</strong> repo</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">4</div>
+            <div>Build command: <strong>npm install</strong> &nbsp;|&nbsp; Start command: <strong>node server.js</strong></div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">5</div>
+            <div>Add environment variable: <strong>ANTHROPIC_API_KEY</strong> = your key from console.anthropic.com</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">6</div>
+            <div>Click Deploy → copy the <strong>https://your-app.onrender.com</strong> URL → paste above → Save</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Backend files needed</label>
+        <div class="code-box">
+          server.js &nbsp;— Express API server<br>
+          package.json &nbsp;— Dependencies<br>
+          .gitignore &nbsp;— Excludes .env and node_modules
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
