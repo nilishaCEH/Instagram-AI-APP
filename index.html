@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Content AI — Probiotic Fizzy Beverages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="top-title">Instagram Content AI</div>
+        <div class="top-sub">Probiotic Fizzy Beverages — Module 1</div>
+      </div>
+    </header>
+
+    <nav class="tab-row">
+      <button class="tab active" id="tab-lib" onclick="showTab('lib')">
+        Image Library <span id="lib-badge" class="badge-count" style="display:none">0</span>
+      </button>
+      <button class="tab" id="tab-create" onclick="showTab('create')">Create Content</button>
+      <button class="tab" id="tab-setup" onclick="showTab('setup')">API Setup</button>
+    </nav>
+
+    <!-- IMAGE LIBRARY PANEL -->
+    <div id="panel-lib" class="panel active">
+      <div class="stat-row">
+        <div class="stat"><div class="stat-n" id="s-total">0</div><div class="stat-l">Total</div></div>
+        <div class="stat"><div class="stat-n" id="s-sel">0</div><div class="stat-l">Selected</div></div>
+        <div class="stat"><div class="stat-n" id="s-lbl">0</div><div class="stat-l">Labeled</div></div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Add Product Images</label>
+        <div class="upload-zone" id="drop-zone">
+          <input type="file" id="file-in" multiple accept="image/*">
+          <div class="upload-icon">&#8679;</div>
+          <div class="uz-title">Click to upload or drag & drop</div>
+          <div class="uz-sub">JPG · PNG · WEBP — multiple files OK</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="lib-header">
+          <label class="lbl" style="margin:0">Your Library</label>
+          <div id="sel-action-row" style="display:none">
+            <span id="sel-txt" class="sel-count">0 selected</span>
+            <button class="btn-ghost" onclick="clearSel()">Clear</button>
+            <button class="btn-green" onclick="showTab('create')">Create Content ↗</button>
+          </div>
+        </div>
+        <div id="empty-lib" class="empty-lib">Upload your product photos to get started.</div>
+        <div class="img-grid" id="img-grid"></div>
+      </div>
+    </div>
+
+    <!-- CREATE CONTENT PANEL -->
+    <div id="panel-create" class="panel">
+      <div id="img-status"></div>
+
+      <div class="section">
+        <label class="lbl">Content Type</label>
+        <div class="grid3" id="type-grid"></div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Topic / Focus</label>
+        <div class="grid2" id="topic-grid" style="margin-bottom:8px"></div>
+        <input type="text" id="custom-topic" placeholder="Or type a custom topic...">
+      </div>
+
+      <div class="section">
+        <label class="lbl">Tone</label>
+        <div class="chip-row" id="tone-row"></div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Hashtag Strategy</label>
+        <div class="grid2" id="hs-grid"></div>
+      </div>
+
+      <div id="webhook-warning" class="warn-box" style="display:none">
+        ⚠ No Make.com webhook set. Go to <strong>API Setup</strong> tab to add your webhook URL.
+      </div>
+
+      <button class="btn-generate" id="gen-btn">Generate Instagram Content</button>
+      <div id="output-area"></div>
+    </div>
+
+    <!-- API SETUP PANEL -->
+    <div id="panel-setup" class="panel">
+      <div class="section">
+        <label class="lbl">Make.com Webhook URL</label>
+        <div class="webhook-row">
+          <input type="text" id="webhook-url" placeholder="https://hook.eu1.make.com/your-webhook-id">
+          <button class="btn-green" onclick="saveWebhook()">Save</button>
+        </div>
+        <div id="webhook-saved" class="saved-msg" style="display:none">✓ Webhook saved successfully.</div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Setup Instructions</label>
+        <div class="setup-card">
+          <div class="setup-step">
+            <div class="step-num">1</div>
+            <div>Go to <a href="https://make.com" target="_blank" rel="noopener">make.com</a> → Create a new scenario</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">2</div>
+            <div>Add <strong>Webhooks → Custom webhook</strong> → copy the URL and paste above</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">3</div>
+            <div>Add a <strong>Router</strong> module → Branch 1 (OPTIONS) + Branch 2 (POST)</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">4</div>
+            <div>On Branch 2: Add <strong>HTTP → Make a request</strong> to call the Claude API</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">5</div>
+            <div>Add <strong>Webhook Response</strong> with CORS headers on both branches</div>
+          </div>
+          <div class="setup-step">
+            <div class="step-num">6</div>
+            <div>Turn scenario <strong>ON</strong> and paste your webhook URL above</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">CORS Headers to add on Webhook Response</label>
+        <div class="code-box">
+          Access-Control-Allow-Origin: *<br>
+          Access-Control-Allow-Methods: POST, OPTIONS<br>
+          Access-Control-Allow-Headers: Content-Type<br>
+          Access-Control-Max-Age: 86400
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="lbl">Payload sent to your webhook</label>
+        <div class="code-box">
+{<br>
+&nbsp;&nbsp;"type": "feed | reel | story | ...",<br>
+&nbsp;&nbsp;"topic": "gut health benefits",<br>
+&nbsp;&nbsp;"tone": "fun & energetic",<br>
+&nbsp;&nbsp;"hashtag_strategy": "mixed",<br>
+&nbsp;&nbsp;"image_count": 2,<br>
+&nbsp;&nbsp;"images": [ { "label": "...", "mtype": "image/jpeg", "data": "base64..." } ],<br>
+&nbsp;&nbsp;"brand": "Probiotic Fizzy Beverages"<br>
+}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
