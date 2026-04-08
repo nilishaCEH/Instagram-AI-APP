@@ -82,7 +82,7 @@
       </div>
 
       <div id="webhook-warning" class="warn-box" style="display:none">
-        ⚠ No Make.com webhook set. Go to <strong>API Setup</strong> tab to add your webhook URL.
+        ⚠ No backend URL set. Go to <strong>API Setup</strong> tab, enter your Render URL, and click Save.
       </div>
 
       <button class="btn-generate" id="gen-btn">Generate Instagram Content</button>
@@ -92,66 +92,50 @@
     <!-- API SETUP PANEL -->
     <div id="panel-setup" class="panel">
       <div class="section">
-        <label class="lbl">Make.com Webhook URL</label>
+        <label class="lbl">Backend URL</label>
         <div class="webhook-row">
-          <input type="text" id="webhook-url" placeholder="https://hook.eu1.make.com/your-webhook-id">
-          <button class="btn-green" onclick="saveWebhook()">Save</button>
+          <input type="text" id="backend-url" placeholder="https://your-app.onrender.com">
+          <button class="btn-green" onclick="saveBackendUrl()">Save</button>
         </div>
-        <div id="webhook-saved" class="saved-msg" style="display:none">✓ Webhook saved successfully.</div>
+        <div id="backend-saved" class="saved-msg" style="display:none">✓ Backend URL saved.</div>
       </div>
 
       <div class="section">
-        <label class="lbl">Setup Instructions</label>
+        <label class="lbl">Deploy backend to Render (free)</label>
         <div class="setup-card">
           <div class="setup-step">
             <div class="step-num">1</div>
-            <div>Go to <a href="https://make.com" target="_blank" rel="noopener">make.com</a> → Create a new scenario</div>
+            <div>Create a new GitHub repo called <strong>instagram-ai-backend</strong> and upload the 3 backend files</div>
           </div>
           <div class="setup-step">
             <div class="step-num">2</div>
-            <div>Add <strong>Webhooks → Custom webhook</strong> → copy the URL and paste above</div>
+            <div>Go to <a href="https://render.com" target="_blank" rel="noopener">render.com</a> → Sign up free → New → Web Service</div>
           </div>
           <div class="setup-step">
             <div class="step-num">3</div>
-            <div>Add a <strong>Router</strong> module → Branch 1 (OPTIONS) + Branch 2 (POST)</div>
+            <div>Connect your GitHub → select <strong>instagram-ai-backend</strong> repo</div>
           </div>
           <div class="setup-step">
             <div class="step-num">4</div>
-            <div>On Branch 2: Add <strong>HTTP → Make a request</strong> to call the Claude API</div>
+            <div>Build command: <strong>npm install</strong> &nbsp;|&nbsp; Start command: <strong>node server.js</strong></div>
           </div>
           <div class="setup-step">
             <div class="step-num">5</div>
-            <div>Add <strong>Webhook Response</strong> with CORS headers on both branches</div>
+            <div>Add environment variable: <strong>ANTHROPIC_API_KEY</strong> = your key from console.anthropic.com</div>
           </div>
           <div class="setup-step">
             <div class="step-num">6</div>
-            <div>Turn scenario <strong>ON</strong> and paste your webhook URL above</div>
+            <div>Click Deploy → copy the <strong>https://your-app.onrender.com</strong> URL → paste above → Save</div>
           </div>
         </div>
       </div>
 
       <div class="section">
-        <label class="lbl">CORS Headers to add on Webhook Response</label>
+        <label class="lbl">Backend files needed</label>
         <div class="code-box">
-          Access-Control-Allow-Origin: *<br>
-          Access-Control-Allow-Methods: POST, OPTIONS<br>
-          Access-Control-Allow-Headers: Content-Type<br>
-          Access-Control-Max-Age: 86400
-        </div>
-      </div>
-
-      <div class="section">
-        <label class="lbl">Payload sent to your webhook</label>
-        <div class="code-box">
-{<br>
-&nbsp;&nbsp;"type": "feed | reel | story | ...",<br>
-&nbsp;&nbsp;"topic": "gut health benefits",<br>
-&nbsp;&nbsp;"tone": "fun & energetic",<br>
-&nbsp;&nbsp;"hashtag_strategy": "mixed",<br>
-&nbsp;&nbsp;"image_count": 2,<br>
-&nbsp;&nbsp;"images": [ { "label": "...", "mtype": "image/jpeg", "data": "base64..." } ],<br>
-&nbsp;&nbsp;"brand": "Probiotic Fizzy Beverages"<br>
-}
+          server.js &nbsp;— Express API server<br>
+          package.json &nbsp;— Dependencies<br>
+          .gitignore &nbsp;— Excludes .env and node_modules
         </div>
       </div>
     </div>
